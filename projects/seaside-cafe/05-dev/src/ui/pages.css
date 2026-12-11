@@ -133,7 +133,7 @@
   display: flex;
   justify-content: space-between;
   margin: 0 4px 28px;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font-size: var(--fs-fine);
 }
 .day-card .btn { min-width: 200px; min-height: 52px; font-size: 17px; }
@@ -269,7 +269,7 @@
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font-size: var(--fs-fine);
 }
 .name-field.is-error input { border-color: #8b4537; }

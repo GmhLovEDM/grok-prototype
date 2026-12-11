@@ -1068,6 +1068,10 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
       row.append(el("b", "", line.who), el("p", "", line.text));
       list.append(row);
     }
+    // 打开日志时停在最新一条。
+    requestAnimationFrame(() => {
+      list.scrollTop = list.scrollHeight;
+    });
     sheet.append(list, button("关闭", "btn", () => {
       mode = logBack;
       render();
