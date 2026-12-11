@@ -6,7 +6,7 @@
 
 剧本里这些场都是白天。没有夜戏要另做一张。门口台阶不另做。台阶上的戏用这一张走廊。
 
-成图还没有。下面这些场在 `presentation.json` 里仍用 `bg-old-street-day`。
+成图已在仓库。下面这些场在 `presentation.json` 里仍用 `bg-old-street-day`。
 
 ## bg-inn-corridor-day
 

@@ -1,6 +1,6 @@
 # 周总 zhou-zong
 
-基准图还没有。成图路径：`projects/seaside-cafe/assets/portraits/zhou-zong/`。
+基准图已生成。成图路径：`projects/seaside-cafe/assets/portraits/zhou-zong/`。
 
 清单：[周总](../../01-planning/portrait-list.md#周总)。第 10 天上门谈收购。文档没有他的名字。优先级 P0。
 

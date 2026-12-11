@@ -1,6 +1,6 @@
 # 老夏 lao-xia
 
-基准图还没有。成图路径：`projects/seaside-cafe/assets/portraits/lao-xia/`。
+基准图已生成。成图路径：`projects/seaside-cafe/assets/portraits/lao-xia/`。
 
 清单：[老夏](../../01-planning/portrait-list.md#老夏)。第 6 到 8 天在灯塔下，要选灯塔才看见本人。信里称老夏。优先级 P0。
 

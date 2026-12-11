@@ -110,11 +110,11 @@
 表情三种，两套都要。平常是慢、有距离。笑是眼尾弯下去。难过用于第 16 天看作文沉默、第 22 天爷爷发病、第 29 天一个人坐在塔顶、第 38 天发言发抖。
 
 - [`projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_normal.png`](../assets/portraits/xia-zhi/xia-zhi_normal.png)
-- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_sad.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_coat_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_coat_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_coat_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_sad.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_coat_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_coat_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xia-zhi/xia-zhi_coat_sad.png` 已生成
 
 ## 唐棠
 
@@ -141,11 +141,11 @@
 表情六种。笑是元气。生气是瞪人、顶嘴。害羞是别过脸，说「还……凑合吧」。担心是第 5 天看见你中暑，声音低下去。难过是在你面前哭过的那一次，以及第 37 天和父亲吵到欠债。
 
 - [`projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_normal.png`](../assets/portraits/tang-tang/tang-tang_normal.png)
-- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_angry.png` 未生成
-- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_shy.png` 未生成
-- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_worried.png` 未生成
-- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_angry.png` 已生成
+- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_shy.png` 已生成
+- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_worried.png` 已生成
+- `projects/seaside-cafe/assets/portraits/tang-tang/tang-tang_sad.png` 已生成
 
 ## 叶帆
 
@@ -172,10 +172,10 @@
 表情五种。笑是送信时的亮。惊讶是「诶？」。害羞是话到嘴边又留下。难过用于撤并通知、母亲的旧地址、没寄出的明信片。
 
 - [`projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_normal.png`](../assets/portraits/ye-fan/ye-fan_normal.png)
-- `projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_surprised.png` 未生成
-- `projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_shy.png` 未生成
-- `projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_surprised.png` 已生成
+- `projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_shy.png` 已生成
+- `projects/seaside-cafe/assets/portraits/ye-fan/ye-fan_sad.png` 已生成
 
 ## 陆屿
 
@@ -202,9 +202,9 @@
 表情四种。平常就是眯眼、不耐烦。笑很少，留到后期叫出外号。害羞是第 14 天「别回头」。难过是第 25 天说起父亲和爷爷都没回来。
 
 - [`projects/seaside-cafe/assets/portraits/lu-yu/lu-yu_normal.png`](../assets/portraits/lu-yu/lu-yu_normal.png)
-- `projects/seaside-cafe/assets/portraits/lu-yu/lu-yu_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lu-yu/lu-yu_shy.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lu-yu/lu-yu_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/lu-yu/lu-yu_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lu-yu/lu-yu_shy.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lu-yu/lu-yu_sad.png` 已生成
 
 ## 许之言
 
@@ -234,14 +234,14 @@
 表情三种。不画笑。平常是不笑的冷静。累用于台风夜和泡面。难过用于没拆的城里来信，以及没救回的病人。衬衫那套没有单独的累，累留在白大褂。
 
 - [`projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_normal.png`](../assets/portraits/xu-zhiyan/xu-zhiyan_normal.png)
-- `projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_tired.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_sad.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_shirt_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_shirt_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_tired.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_sad.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_shirt_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xu-zhiyan/xu-zhiyan_shirt_sad.png` 已生成
 
 ## 秀姨
 
-文件名：`xiu-yi`。目录：`projects/seaside-cafe/assets/portraits/xiu-yi/` 未生成。
+文件名：`xiu-yi`。目录：`projects/seaside-cafe/assets/portraits/xiu-yi/` 已生成。
 
 身份：老街杂货铺老板娘。不可攻略。
 
@@ -261,14 +261,14 @@
 
 表情四种。笑是接站、说开张。沉是周总提起码头时，她的手停住。难过是第 37 天写生展上哭了，只在江叙白的线里。
 
-- `projects/seaside-cafe/assets/portraits/xiu-yi/xiu-yi_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xiu-yi/xiu-yi_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xiu-yi/xiu-yi_serious.png` 未生成
-- `projects/seaside-cafe/assets/portraits/xiu-yi/xiu-yi_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/xiu-yi/xiu-yi_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xiu-yi/xiu-yi_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xiu-yi/xiu-yi_serious.png` 已生成
+- `projects/seaside-cafe/assets/portraits/xiu-yi/xiu-yi_sad.png` 已生成
 
 ## 拿铁
 
-文件名：`na-tie`。目录：`projects/seaside-cafe/assets/portraits/na-tie/` 未生成。
+文件名：`na-tie`。目录：`projects/seaside-cafe/assets/portraits/na-tie/` 已生成。
 
 身份：「潮汐」的橘猫。不是一杯饮品。没有台词。
 
@@ -282,11 +282,11 @@
 
 服装没有。表情一种，坐着看人。烟花那场只是尾巴收紧，不另画。
 
-- `projects/seaside-cafe/assets/portraits/na-tie/na-tie_normal.png` 未生成
+- `projects/seaside-cafe/assets/portraits/na-tie/na-tie_normal.png` 已生成
 
 ## 老唐
 
-文件名：`lao-tang`。目录：`projects/seaside-cafe/assets/portraits/lao-tang/` 未生成。
+文件名：`lao-tang`。目录：`projects/seaside-cafe/assets/portraits/lao-tang/` 已生成。
 
 身份：唐棠的父亲，「唐记」老板。不可攻略。
 
@@ -304,14 +304,14 @@
 
 表情四种。平常是放下箱子就走。生气是催人、第 37 天后厨争吵。沉是第 38 天当众撕掉意向书。笑只给好结局，他在排档旧址门口招呼熟客，笑很短。
 
-- `projects/seaside-cafe/assets/portraits/lao-tang/lao-tang_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lao-tang/lao-tang_angry.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lao-tang/lao-tang_serious.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lao-tang/lao-tang_smile.png` 未生成
+- `projects/seaside-cafe/assets/portraits/lao-tang/lao-tang_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lao-tang/lao-tang_angry.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lao-tang/lao-tang_serious.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lao-tang/lao-tang_smile.png` 已生成
 
 ## 周总
 
-文件名：`zhou-zong`。目录：`projects/seaside-cafe/assets/portraits/zhou-zong/` 未生成。
+文件名：`zhou-zong`。目录：`projects/seaside-cafe/assets/portraits/zhou-zong/` 已生成。
 
 身份：度假村的代表。文档没有他的名字，文件夹用这个称呼。不可攻略。
 
@@ -329,14 +329,14 @@
 
 表情四种。平常是谈价钱。笑很淡，点头就算。沉是听数据、收回文件夹。难过是第 38 天失神叫出「小鹭」，以及第 48 天承认自己是父亲。
 
-- `projects/seaside-cafe/assets/portraits/zhou-zong/zhou-zong_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/zhou-zong/zhou-zong_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/zhou-zong/zhou-zong_serious.png` 未生成
-- `projects/seaside-cafe/assets/portraits/zhou-zong/zhou-zong_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/zhou-zong/zhou-zong_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/zhou-zong/zhou-zong_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/zhou-zong/zhou-zong_serious.png` 已生成
+- `projects/seaside-cafe/assets/portraits/zhou-zong/zhou-zong_sad.png` 已生成
 
 ## 老护士
 
-文件名：`lao-hushi`。目录：`projects/seaside-cafe/assets/portraits/lao-hushi/` 未生成。
+文件名：`lao-hushi`。目录：`projects/seaside-cafe/assets/portraits/lao-hushi/` 已生成。
 
 身份：卫生所的护士。只有她和许之言。文档写明不起名。不可攻略。
 
@@ -354,12 +354,12 @@
 
 表情两种。平常是递水。沉是第 19 天翻出旧病历。
 
-- `projects/seaside-cafe/assets/portraits/lao-hushi/lao-hushi_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lao-hushi/lao-hushi_serious.png` 未生成
+- `projects/seaside-cafe/assets/portraits/lao-hushi/lao-hushi_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lao-hushi/lao-hushi_serious.png` 已生成
 
 ## 老夏
 
-文件名：`lao-xia`。目录：`projects/seaside-cafe/assets/portraits/lao-xia/` 未生成。
+文件名：`lao-xia`。目录：`projects/seaside-cafe/assets/portraits/lao-xia/` 已生成。
 
 身份：夏栀的爷爷，灯塔守塔人。信里称老夏。不可攻略。
 
@@ -377,9 +377,9 @@
 
 表情三种。平常是点头、闭上眼。难过是第 22 天发病。笑是第 35 天坐在轮椅上看灯亮起，只在夏栀的线里，笑很轻。
 
-- `projects/seaside-cafe/assets/portraits/lao-xia/lao-xia_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lao-xia/lao-xia_sad.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lao-xia/lao-xia_smile.png` 未生成
+- `projects/seaside-cafe/assets/portraits/lao-xia/lao-xia_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lao-xia/lao-xia_sad.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lao-xia/lao-xia_smile.png` 已生成
 
 ## 苏念
 
@@ -409,11 +409,11 @@
 表情：默认要平常、难过、生气。平常是冷，抬一点下巴。难过是看见诊断书。生气是破音后摔门。`night` 要平常、难过、笑。难过是弹了一夜。笑很少，留到嗓子好转、唱现在的歌。
 
 - [`projects/seaside-cafe/assets/portraits/su-nian/su-nian_normal.png`](../assets/portraits/su-nian/su-nian_normal.png)
-- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_sad.png` 未生成
-- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_angry.png` 未生成
-- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_night_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_night_sad.png` 未生成
-- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_night_smile.png` 未生成
+- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_sad.png` 已生成
+- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_angry.png` 已生成
+- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_night_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_night_sad.png` 已生成
+- `projects/seaside-cafe/assets/portraits/su-nian/su-nian_night_smile.png` 已生成
 
 ## 程鹭
 
@@ -443,11 +443,11 @@
 表情：默认要平常、笑、难过、沉。平常是冷。笑很小，只在说珊瑚的时候。难过是撤并通知、第 50 天和父亲谈开。沉是看见周总就离开，脸上没有大动作。`wetsuit` 要平常和生气。生气是「别踩」。
 
 - [`projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_normal.png`](../assets/portraits/cheng-lu/cheng-lu_normal.png)
-- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_sad.png` 未生成
-- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_serious.png` 未生成
-- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_wetsuit_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_wetsuit_angry.png` 未生成
+- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_sad.png` 已生成
+- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_serious.png` 已生成
+- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_wetsuit_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/cheng-lu/cheng-lu_wetsuit_angry.png` 已生成
 
 ## 沈若
 
@@ -477,12 +477,12 @@
 表情：默认要平常、生气、累、难过。平常是审视。生气是催你说重点、劝你回城。累是低血糖还在回邮件，「让我坐一会儿」。难过是看见自己在优化名单上。`floral` 要平常、害羞、笑。害羞是穿上碎花裙自己觉得别扭。笑很少，留到她为自己辞职的那一头。
 
 - [`projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_normal.png`](../assets/portraits/shen-ruo/shen-ruo_normal.png)
-- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_angry.png` 未生成
-- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_tired.png` 未生成
-- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_sad.png` 未生成
-- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_floral_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_floral_shy.png` 未生成
-- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_floral_smile.png` 未生成
+- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_angry.png` 已生成
+- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_tired.png` 已生成
+- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_sad.png` 已生成
+- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_floral_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_floral_shy.png` 已生成
+- `projects/seaside-cafe/assets/portraits/shen-ruo/shen-ruo_floral_smile.png` 已生成
 
 ## 江叙白
 
@@ -509,9 +509,9 @@
 表情四种。平常是温和地听。笑是夸光线。空是画了一整天、画布仍是空白，眼神空着。难过是第 30 天当着你把画撕了。
 
 - [`projects/seaside-cafe/assets/portraits/jiang-xubai/jiang-xubai_normal.png`](../assets/portraits/jiang-xubai/jiang-xubai_normal.png)
-- `projects/seaside-cafe/assets/portraits/jiang-xubai/jiang-xubai_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/jiang-xubai/jiang-xubai_blank.png` 未生成
-- `projects/seaside-cafe/assets/portraits/jiang-xubai/jiang-xubai_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/jiang-xubai/jiang-xubai_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/jiang-xubai/jiang-xubai_blank.png` 已生成
+- `projects/seaside-cafe/assets/portraits/jiang-xubai/jiang-xubai_sad.png` 已生成
 
 ## 宋知远
 
@@ -541,11 +541,11 @@
 表情：默认要平常、笑、沉、难过。笑是他最常见的脸。沉是第 29 天大浪，他站在岸边没有下水，以及第 33 天给你看膝盖上的疤，不开玩笑。难过留在疤和退役那一场，不另做哭。`wetsuit` 只要平常和笑。
 
 - [`projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_normal.png`](../assets/portraits/song-zhiyuan/song-zhiyuan_normal.png)
-- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_smile.png` 未生成
-- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_serious.png` 未生成
-- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_sad.png` 未生成
-- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_wetsuit_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_wetsuit_smile.png` 未生成
+- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_smile.png` 已生成
+- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_serious.png` 已生成
+- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_sad.png` 已生成
+- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_wetsuit_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/song-zhiyuan/song-zhiyuan_wetsuit_smile.png` 已生成
 
 ## 外婆
 
@@ -559,7 +559,7 @@
 
 性格气质：只在信和页上。想开就开，不想开也没关系。
 
-外观依据：`routes/song-zhiyuan.md`。第 34 天旧照片：「年轻的外婆站在写着『远帆』的渔船旁。」只在宋知远的线里。衣服没写。待定，建议：旧时的浅色衫裙。船是照片里的背景，立绘不画船。
+外观依据：`routes/song-zhiyuan.md`。第 34 天旧照片：年轻的外婆旁边站着一个穿航海外套的人，背面铅笔写着「远帆」。只在宋知远的线里。衣服没写。待定，建议：旧时的浅色衫裙。立绘不画船，也不画旁边那个人。
 
 首次露面：第 1 天的信，人不在，不画脸。要脸的是第 34 天那张照片。优先级：P1。
 

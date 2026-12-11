@@ -1,6 +1,6 @@
 # 老唐 lao-tang
 
-基准图还没有。成图路径：`projects/seaside-cafe/assets/portraits/lao-tang/`。
+基准图已生成。成图路径：`projects/seaside-cafe/assets/portraits/lao-tang/`。
 
 清单：[老唐](../../01-planning/portrait-list.md#老唐)。第 5 天在「潮汐」门口放下箱子。优先级 P0。
 
