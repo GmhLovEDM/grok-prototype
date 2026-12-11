@@ -549,7 +549,7 @@
 
 ## 外婆
 
-文件名：`wai-po`。目录：`projects/seaside-cafe/assets/portraits/wai-po/` 未生成。
+文件名：`wai-po`。目录：`projects/seaside-cafe/assets/portraits/wai-po/` 已生成。
 
 身份：「潮汐」原店主。第 1 天之前已经去世。不可攻略。
 
@@ -565,11 +565,11 @@
 
 服装一套。表情一种，看着镜头，平静。
 
-- `projects/seaside-cafe/assets/portraits/wai-po/wai-po_normal.png` 未生成
+- `projects/seaside-cafe/assets/portraits/wai-po/wai-po_normal.png` 已生成
 
 ## 陆汀
 
-文件名：`lu-ting`。目录：`projects/seaside-cafe/assets/portraits/lu-ting/` 未生成。
+文件名：`lu-ting`。目录：`projects/seaside-cafe/assets/portraits/lu-ting/` 已生成。
 
 身份：陆屿的妹妹。刚考完，人还在家里。不可攻略。选到陆屿才看见。
 
@@ -587,12 +587,12 @@
 
 表情两种。平常是把通知书递过来。笑是通知书已经拿到。
 
-- `projects/seaside-cafe/assets/portraits/lu-ting/lu-ting_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lu-ting/lu-ting_smile.png` 未生成
+- `projects/seaside-cafe/assets/portraits/lu-ting/lu-ting_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lu-ting/lu-ting_smile.png` 已生成
 
 ## 郑恪
 
-文件名：`zheng-ke`。目录：`projects/seaside-cafe/assets/portraits/zheng-ke/` 未生成。
+文件名：`zheng-ke`。目录：`projects/seaside-cafe/assets/portraits/zheng-ke/` 已生成。
 
 身份：周总的助理。姓郑，单名恪。不是周家的人。不可攻略。
 
@@ -610,12 +610,12 @@
 
 表情两种。平常是低声说话。沉是话不能让旁边听见。
 
-- `projects/seaside-cafe/assets/portraits/zheng-ke/zheng-ke_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/zheng-ke/zheng-ke_serious.png` 未生成
+- `projects/seaside-cafe/assets/portraits/zheng-ke/zheng-ke_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/zheng-ke/zheng-ke_serious.png` 已生成
 
 ## 陆母
 
-文件名：`lu-mu`。目录：`projects/seaside-cafe/assets/portraits/lu-mu/` 未生成。
+文件名：`lu-mu`。目录：`projects/seaside-cafe/assets/portraits/lu-mu/` 已生成。
 
 身份：陆屿的母亲。文档没有她的名字，文件夹用这个称呼。不可攻略。
 
@@ -633,9 +633,9 @@
 
 表情三种。平常是坐在最后一排，不看人。沉是第 41 天关门。难过是第 46 天把那两句说完，没有大哭。
 
-- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_serious.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_serious.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_sad.png` 已生成
 
 ## 汇总
 
