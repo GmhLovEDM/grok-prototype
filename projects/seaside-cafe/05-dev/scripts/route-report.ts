@@ -253,7 +253,7 @@ const femaleJiang: Picker = (view) => {
   if (view.id === "回复") return 0;
   if (view.id === "猜谜") return option(view, "干叶");
   if (view.id === "画布") return option(view, "现在想画");
-  return prefer(view, ["上楼看看画", "再上一次阁楼", "再去阁楼坐坐", "上阁楼看画", ...positive]) ?? stay(view);
+  return prefer(view, ["上楼看看画", "再上一次阁楼", "上阁楼看他画画", "再去阁楼坐坐", "上阁楼看画", ...positive]) ?? stay(view);
 };
 
 const maleTang: Picker = (view) => {
