@@ -289,7 +289,7 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  background: #cdbda6 url("../../assets/backgrounds/bg-reef-dusk/bg-reef-dusk.webp") center / cover;
+  background: #cdbda6 center / cover;
 }
 .map-canvas::after {
   content: "";
@@ -345,7 +345,7 @@
 .mini-art {
   position: relative;
   height: 220px;
-  background: url("../../assets/backgrounds/bg-chaoxi-noon/bg-chaoxi-noon.webp") center 60% / cover;
+  background: #cdbda6 center 60% / cover;
   border-bottom: 3px solid var(--sea);
 }
 .mini-art::after {

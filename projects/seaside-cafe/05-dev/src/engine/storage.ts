@@ -14,6 +14,8 @@ export type SaveData = {
   savedAt: string;
   pos: Pos;
   state: GameState;
+  /** 已经点过「继续」的章节结束页，记的是下一章第一天（15 或 41）。旧档可能没有。 */
+  chapterEndDone?: number | null;
   summary: {
     day: number;
     name: string;

@@ -243,6 +243,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
       savedAt: new Date().toISOString(),
       pos: structuredClone(player.pos) as Pos,
       state: structuredClone(player.state) as GameState,
+      chapterEndDone,
       summary: { day, name: player.state.playerName, gender: player.state.gender, chapter, place, background: lookId(view) },
     };
   }
@@ -335,8 +336,10 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
   function hud(view: View): HTMLElement {
     const bar = el("header", "hud");
     const inner = el("div", "hud-inner");
-    const day = "day" in view ? view.day : 1;
-    const chapter = "chapter" in view ? view.chapter : "";
+    const chapterEnd = chapterEndOf(view);
+    // 章节结束页的卡片写的是上一章最后一天，顶栏跟卡片一致。
+    const day = chapterEnd ? chapterEnd.day : "day" in view ? view.day : 1;
+    const chapter = chapterEnd ? chapterEnd.title.replace("结束", "") : "chapter" in view ? view.chapter : "";
     const place = placeName(view);
     const capsule = el("p", "hud-day");
     capsule.append(el("b", "", `第 ${day} 天`));
@@ -518,6 +521,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     actions.append(button("继续", "btn btn-primary", () => {
       chapterEndDone = nextDay;
       auto = false;
+      void autosave();
       render();
     }));
     box.append(actions);
@@ -595,8 +599,8 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     input.value = player.state.playerName;
     const count = el("span", "count");
     field.append(input, count);
+    // 用普通按钮，点一下只走 click；回车仍会触发表单提交。避免提交后表单已被换掉的警告。
     const submit = button("就用这个名字", "btn btn-primary", () => form.requestSubmit());
-    submit.type = "submit";
     const errorLine = el("p", "form-error");
     errorLine.id = "name-error";
     // 去掉空白后是空的，就提示「名字不能是空的」，按钮不能点。
@@ -672,6 +676,8 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
       邮局: "bg-post-closed-dusk",
     };
     const canvas = el("div", "map-canvas");
+    // 背景图用 BASE_URL 拼路径，游戏放在子目录下也能找到。
+    canvas.style.backgroundImage = `url("${asset("assets/backgrounds/bg-reef-dusk/bg-reef-dusk.webp")}")`;
     const list = el("div", "map-list");
     const visited = player.state.vars;
     view.options.forEach((option, index) => {
@@ -712,6 +718,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     box.setAttribute("aria-label", view.id);
     const art = el("div", "mini-art");
     art.setAttribute("aria-hidden", "true");
+    art.style.backgroundImage = `url("${backgroundOf(view)}")`;
     const img = document.createElement("img");
     img.src = backgroundOf(view);
     img.alt = "";
@@ -738,7 +745,10 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
       if (normalIsSkip && index === view.normalIndex) return;
       items.push({ label: option.label, run: () => pick(index), primary: items.length === 0 });
     });
-    items.push({ label: "按普通表现继续", run: () => { auto = false; skipping = false; act(() => player.skipMinigame()); }, primary: false });
+    // 第 45 天「先把页合上」已经是剧本里的普通选项，「按普通表现继续」会重复，不显示。
+    if (view.day !== 45) {
+      items.push({ label: "按普通表现继续", run: () => { auto = false; skipping = false; act(() => player.skipMinigame()); }, primary: false });
+    }
     return items;
   }
 
@@ -826,16 +836,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
       void persist();
       return stop.label;
     }));
-    form.append(sliderRow("音乐", 0, 100, comfort.music, String(comfort.music), (value) => {
-      comfort.music = value;
-      void persist();
-      return String(value);
-    }));
-    form.append(sliderRow("音效", 0, 100, comfort.sfx, String(comfort.sfx), (value) => {
-      comfort.sfx = value;
-      void persist();
-      return String(value);
-    }));
+    // 游戏还没有音频，音乐和音效滑条先藏起来，以后有音频再加回来。
     const screenRow = el("div", "set-row");
     screenRow.append(el("span", "", "全屏"));
     const holder = el("span");
@@ -1179,7 +1180,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
       return;
     }
     player = result.player;
-    chapterEndDone = null;
+    chapterEndDone = typeof data.chapterEndDone === "number" ? data.chapterEndDone : null;
     banner = "";
     error = "";
     resetTranscript();
