@@ -1,6 +1,6 @@
 # 秀姨 xiu-yi
 
-基准图还没有。成图路径：`projects/seaside-cafe/assets/portraits/xiu-yi/`。
+基准图已生成。成图路径：`projects/seaside-cafe/assets/portraits/xiu-yi/`。
 
 清单：[秀姨](../../01-planning/portrait-list.md#秀姨)。第 1 天车站接人。优先级 P0。
 

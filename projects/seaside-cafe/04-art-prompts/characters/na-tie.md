@@ -1,6 +1,6 @@
 # 拿铁 na-tie
 
-基准图还没有。成图路径：`projects/seaside-cafe/assets/portraits/na-tie/na-tie_normal.png`。
+基准图已生成。成图路径：`projects/seaside-cafe/assets/portraits/na-tie/na-tie_normal.png`。
 
 清单：[拿铁](../../01-planning/portrait-list.md#拿铁)。第 1 天从柜台后面出来。橘猫，不是一杯饮品。没有台词。优先级 P0。
 

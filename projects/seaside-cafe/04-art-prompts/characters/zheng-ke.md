@@ -1,8 +1,8 @@
 # 郑恪 zheng-ke
 
-基准图还没有。成图路径：`projects/seaside-cafe/assets/portraits/zheng-ke/`。
+基准图已生成。成图路径：`projects/seaside-cafe/assets/portraits/zheng-ke/`。
 
-清单：[郑恪](../../01-planning/portrait-list.md#郑恪)。周总的助理。姓郑，单名恪。不是周家的人。第 26 天庆功宴，和老唐低着头说话。剧本里有一句「这边说」，其余仍然听不清。表情用 serious。图还没有，方括号先不写进剧本。要选这场才看见。只这一场。优先级 P1。
+清单：[郑恪](../../01-planning/portrait-list.md#郑恪)。周总的助理。姓郑，单名恪。不是周家的人。第 26 天庆功宴，和老唐低着头说话。剧本里有一句「这边说」，其余仍然听不清。表情用 serious。图已生成，剧本里这句已加上表情标记。要选这场才看见。只这一场。优先级 P1。
 
 ## 重画要点
 

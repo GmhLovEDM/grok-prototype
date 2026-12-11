@@ -194,7 +194,7 @@ flowchart TD
 | 外婆 | 苏念 | 没见过面；苏念被店里墙上外婆和渔民合唱的老照片吸引 | 人设关系网有，流程未写日子 | characters/su-nian.md |
 | 外婆 | 江叙白 | 没见过面，靠爷爷的速写认识二十多年前的她 | 第 27 天 | characters/jiang-xubai.md |
 | 外婆 | 沈若 | 没见过面；沈若读到配方本里「慢慢煮，别着急」会愣住 | 写在人设里，未指定是哪一次整理配方本 | characters/shen-ruo.md |
-| 宋知远 | 外婆 | 翻修民宿时找到旧码头照片：年轻的外婆站在写着「远帆」的渔船旁 | 第 34 天，只在他的线。第 30 天之后、第 44 天之前 | characters/song-zhiyuan.md、routes/song-zhiyuan.md |
+| 宋知远 | 外婆 | 翻修民宿时找到旧照片：年轻的外婆旁边站着一个穿航海外套的人，背面铅笔写着「远帆」 | 第 34 天，只在他的线。第 30 天之后、第 44 天之前 | characters/song-zhiyuan.md、routes/song-zhiyuan.md |
 | 夏栀 | 唐棠 | 小学同学，关系好，互相嫌对方太温吞或太急 | 人设关系网有，流程未写揭晓日 | characters/xia-zhi.md、characters/tang-tang.md |
 | 夏栀 | 陆屿 | 一起长大；他出海靠夏家灯塔认方向 | 人设关系网有，流程未写揭晓日 | characters/xia-zhi.md、characters/lu-yu.md |
 | 夏栀 | 叶帆 | 叶帆每周在灯塔歇脚，替爷爷读远方寄来的明信片 | 人设关系网有，流程未写揭晓日 | characters/xia-zhi.md、characters/ye-fan.md |

@@ -1,6 +1,6 @@
 # 老护士 lao-hushi
 
-基准图还没有。成图路径：`projects/seaside-cafe/assets/portraits/lao-hushi/`。
+基准图已生成。成图路径：`projects/seaside-cafe/assets/portraits/lao-hushi/`。
 
 清单：[老护士](../../01-planning/portrait-list.md#老护士)。第 5 天在卫生所递水、转字条。文档写明不起名。优先级 P0。
 
