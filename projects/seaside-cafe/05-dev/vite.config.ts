@@ -7,6 +7,14 @@ import { defineConfig, type Plugin } from "vitest/config";
 const root = path.dirname(fileURLToPath(import.meta.url));
 const assetsRoot = path.resolve(root, "../assets");
 
+// 两张没用上的阁楼备选图，不打进 dist。
+const unusedAssets = new Set([
+  "bg-attic-day-canvas-front.webp",
+  "bg-attic-day-redrawn-perspective.webp",
+  "bg-attic-day-canvas-front.png",
+  "bg-attic-day-redrawn-perspective.png",
+]);
+
 function isImage(name: string): boolean {
   // 游戏只加载压缩后的 WebP；PNG 原图留在仓库里，不打进包。
   return /\.webp$/i.test(name);
@@ -16,6 +24,7 @@ function copyAssets(outDir: string) {
   const walk = (from: string, to: string) => {
     for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
       if (entry.name.startsWith("_")) continue;
+      if (unusedAssets.has(entry.name)) continue;
       const source = path.join(from, entry.name);
       const target = path.join(to, entry.name);
       if (entry.isDirectory()) walk(source, target);

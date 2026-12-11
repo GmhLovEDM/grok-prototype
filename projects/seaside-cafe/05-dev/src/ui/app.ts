@@ -4,7 +4,7 @@ import presentation from "../data/presentation.json";
 import schedule from "../data/schedule.json";
 import compiled from "../generated/story.json";
 import { Player, SAVE_REJECTED, tryRestore, type View } from "../engine/player";
-import { createState } from "../engine/state";
+import { createState, readStat } from "../engine/state";
 import {
   browserStorage,
   defaultComfort,
@@ -88,6 +88,16 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
   let revealTimer = 0;
   let paceTimer = 0;
   let revealState = { key: "", count: 0, done: true };
+  // 第 14 天、第 40 天播完后先停在章节结束页，点「继续」才进下一章的天数卡。
+  const chapterEnds: Record<number, { day: number; title: string; line: string; background: string }> = {
+    15: { day: 14, title: "第一章结束", line: "第一章到这里。店门还开着。", background: "bg-plaza-fireworks" },
+    41: { day: 40, title: "第二章结束", line: "第二章到这里。店门还开着。", background: "bg-chaoxi-night" },
+  };
+  let chapterEndDone: number | null = null;
+  function chapterEndOf(view: View) {
+    if (view.kind !== "day" || chapterEndDone === view.day) return null;
+    return chapterEnds[view.day] ?? null;
+  }
 
   const asset = (rel: string) => `${import.meta.env.BASE_URL}${rel}`;
 
@@ -146,6 +156,9 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
   }
 
   function backgroundOf(view: View): string {
+    const chapterEnd = chapterEndOf(view);
+    if (chapterEnd) return asset(`assets/backgrounds/${chapterEnd.background}/${chapterEnd.background}.webp`);
+    if (view.kind === "end") return asset("assets/backgrounds/bg-lighthouse-dusk/bg-lighthouse-dusk.webp");
     const id = lookId(view);
     return asset(`assets/backgrounds/${id}/${id}.webp`);
   }
@@ -243,7 +256,13 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     if (view.kind === "line" && view.lineKind !== "dialogue") return "page-narration";
     if (view.kind === "line") return "page-dialogue";
     if (view.kind === "choice" && view.id !== schedule.genderChoiceId && !schedule.mapChoiceIds.includes(view.id)) return "page-choices";
-    if (view.kind === "minigame") return "page-choices";
+    if (view.kind === "minigame") return "page-mini";
+    if (chapterEndOf(view)) return "page-end page-end-chapter";
+    if (view.kind === "day") return "page-day";
+    if (view.kind === "end") return "page-end";
+    if (view.kind === "choice" && view.id === schedule.genderChoiceId) return "page-gender";
+    if (view.kind === "choice" && schedule.mapChoiceIds.includes(view.id)) return "page-map";
+    if (view.kind === "input") return "page-name";
     return "page-dialogue";
   }
 
@@ -286,9 +305,17 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     if (mode === "play" && view) schedulePace(view);
   }
 
+  function pageScreen(view: View): boolean {
+    if (view.kind === "day" || view.kind === "end" || view.kind === "input" || view.kind === "minigame") return true;
+    return view.kind === "choice" && (view.id === schedule.genderChoiceId || schedule.mapChoiceIds.includes(view.id));
+  }
+
   function appendPlay(view: View) {
-    content.append(hud(view));
-    if (view.kind === "day") content.append(dayModal(view));
+    // 设计稿里的这几页不带顶栏。
+    if (!pageScreen(view) || mode !== "play") content.append(hud(view));
+    const chapterEnd = chapterEndOf(view);
+    if (chapterEnd && view.kind === "day") content.append(chapterEndPage(view.day, chapterEnd));
+    else if (view.kind === "day") content.append(dayModal(view));
     else if (view.kind === "end") content.append(endModal(view));
     else if (view.kind === "line") content.append(lineCard(view));
     else if (view.kind === "choice" && view.id === schedule.genderChoiceId) content.append(genderModal(view));
@@ -299,7 +326,8 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
   }
 
   function showPortrait(view: View): boolean {
-    if (view.kind === "line" || view.kind === "minigame") return true;
+    if (view.kind === "minigame") return false;
+    if (view.kind === "line") return true;
     if (view.kind === "choice" && view.id !== schedule.genderChoiceId && !schedule.mapChoiceIds.includes(view.id)) return true;
     return false;
   }
@@ -425,6 +453,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     if (mode !== "play") return;
     if (view.kind !== "line" && view.kind !== "day") return;
     if (view.kind === "line" && !revealState.done) return;
+    if (chapterEndOf(view)) return;
     if (!auto && !skipping) return;
     const wait = skipping ? 80 : comfort.autoMs;
     paceTimer = window.setTimeout(() => {
@@ -449,19 +478,81 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     return list;
   }
 
+  function shade(kind: "day" | "end" | "soft"): HTMLElement {
+    return el("div", `shade shade-${kind}`);
+  }
+
   function dayModal(view: Extract<View, { kind: "day" }>): HTMLElement {
-    const box = modal(`第 ${view.day} 天`);
-    box.append(el("h3", "", view.chapter), el("p", "", `第 ${view.day} 天 / ${schedule.totalDays}`));
-    const actions = el("div", "modal-actions");
-    actions.append(button("进入这一天", "btn btn-primary", () => act(() => player.advance())));
+    const box = el("section", "paper center-card day-card");
+    box.setAttribute("aria-label", `第 ${view.day} 天`);
+    box.append(el("p", "chapter", view.chapter));
+    const rule = el("div", "day-rule");
+    rule.setAttribute("aria-hidden", "true");
+    rule.append(el("i"));
+    const num = el("p", "day-num");
+    num.append(el("small", "", "第"), document.createTextNode(String(view.day)), el("small", "", "天"));
+    const total = schedule.totalDays;
+    const pct = `${(((view.day - 1) / Math.max(1, total - 1)) * 100).toFixed(2)}%`;
+    const track = el("div", "summer-track");
+    track.setAttribute("aria-hidden", "true");
+    const done = el("span", "done");
+    done.style.width = pct;
+    const now = el("span", "now");
+    now.style.left = pct;
+    track.append(done, now);
+    const labels = el("div", "summer-labels");
+    labels.setAttribute("aria-hidden", "true");
+    labels.append(el("span", "", "第 1 天"), el("span", "", `第 ${total} 天`));
+    box.append(rule, num, el("p", "day-total", `${total} 天里的第 ${view.day} 天`), track, labels);
+    box.append(button("进入这一天", "btn btn-primary", () => act(() => player.advance())));
+    const frag = document.createDocumentFragment();
+    frag.append(shade("day"), box);
+    return frag as unknown as HTMLElement;
+  }
+
+  function chapterEndPage(nextDay: number, info: { day: number; title: string; line: string }): HTMLElement {
+    const box = el("section", "paper center-card end-page");
+    box.setAttribute("aria-label", info.title);
+    box.append(el("p", "chapter", `第 ${info.day} 天`), el("h2", "end-title", info.title), el("p", "end-line", info.line));
+    const actions = el("div", "end-actions");
+    actions.append(button("继续", "btn btn-primary", () => {
+      chapterEndDone = nextDay;
+      auto = false;
+      render();
+    }));
     box.append(actions);
-    return overlay(box);
+    const frag = document.createDocumentFragment();
+    frag.append(shade("end"), box);
+    return frag as unknown as HTMLElement;
+  }
+
+  function endingBadge(): string {
+    const vars = player.state.vars;
+    const locked = (vars["锁定"] ?? "").trim();
+    const stay = vars["去向"] !== "离开";
+    if (!locked || locked === "无") return stay ? "独自留下" : "回到城市";
+    if (vars["关键"] === "对" && readStat(player.state, locked, "romance") >= 35) return `${locked} · 好结局`;
+    return `${locked} · 普通结局 · ${stay ? "留下" : "回城"}`;
+  }
+
+  function streetLine(): string {
+    const rep = player.state.reputation;
+    if (rep >= 70) return "老街保住了。";
+    if (rep >= 40) return "码头尽头的旧冷库和空仓库改建了。";
+    return "老街其余铺面被收购了，潮汐还在。";
   }
 
   function endModal(view: Extract<View, { kind: "end" }>): HTMLElement {
-    const box = modal("这一章结束");
-    box.append(el("h3", "", `${view.chapter}结束`), el("p", "", "序章和第一章到这里。店门还开着。"));
-    const actions = el("div", "modal-actions");
+    const box = el("section", "paper center-card end-page");
+    box.setAttribute("aria-label", "夏天结束");
+    box.append(
+      el("p", "chapter", `第 ${view.day} 天 · 末夏`),
+      el("h2", "end-title", "夏天结束"),
+      el("p", "end-kind", endingBadge()),
+      el("p", "end-line", "夏天过去了，店门还开着。"),
+      el("p", "end-street", streetLine()),
+    );
+    const actions = el("div", "end-actions");
     actions.append(button("回到标题", "btn btn-primary", () => {
       auto = false;
       skipping = false;
@@ -469,29 +560,72 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
       render();
     }));
     box.append(actions);
-    return overlay(box);
+    const frag = document.createDocumentFragment();
+    frag.append(shade("end"), box);
+    return frag as unknown as HTMLElement;
   }
 
   function genderModal(view: Extract<View, { kind: "choice" }>): HTMLElement {
-    const box = modal("你是");
-    box.append(el("h3", "", "你是"), el("p", "fine", "这一选择决定谁能谈恋爱。主线不变。"));
-    const list = el("div", "menu-list");
-    view.options.forEach((option, index) => list.append(button(option.label, "btn btn-primary", () => pick(index))));
-    box.append(list);
-    return overlay(box);
+    const box = el("section", "paper center-card gender-card");
+    box.setAttribute("aria-label", "你是");
+    box.append(el("h2", "", "你是"), el("p", "lead", "这一选择决定谁能谈恋爱。主线不变。"));
+    const grid = el("div", "gender-grid");
+    view.options.forEach((option, index) => {
+      const node = button("", "gender-option", () => pick(index));
+      node.append(el("span", "gender-mark", option.label.includes("女") ? "女" : "男"), el("b", "", option.label));
+      node.querySelector(".gender-mark")?.setAttribute("aria-hidden", "true");
+      grid.append(node);
+    });
+    box.append(grid);
+    const frag = document.createDocumentFragment();
+    frag.append(shade("soft"), box);
+    return frag as unknown as HTMLElement;
   }
 
   function nameModal(): HTMLElement {
-    const box = modal("你的名字");
-    box.append(el("h3", "", "你的名字"), el("p", "fine", "最多八个字。这一章还没有人这样叫你。"));
+    const box = el("section", "paper center-card name-card");
+    box.setAttribute("aria-label", "你的名字");
+    box.append(el("h2", "", "你的名字"), el("p", "lead", "最多八个字。这一章还没有人这样叫你。"));
+    const form = document.createElement("form");
+    const field = el("div", "name-field");
     const input = document.createElement("input");
     input.type = "text";
     input.maxLength = 8;
-    input.placeholder = "你的名字";
+    input.setAttribute("aria-label", "你的名字");
     input.value = player.state.playerName;
-    const form = document.createElement("form");
-    form.append(input);
-    if (error) form.append(el("p", "form-error", error));
+    const count = el("span", "count");
+    field.append(input, count);
+    const submit = button("就用这个名字", "btn btn-primary", () => form.requestSubmit());
+    submit.type = "submit";
+    const errorLine = el("p", "form-error");
+    errorLine.id = "name-error";
+    // 去掉空白后是空的，就提示「名字不能是空的」，按钮不能点。
+    const sync = () => {
+      const length = [...input.value.trim()].length;
+      count.textContent = `${[...input.value].length} / 8`;
+      const empty = length === 0;
+      submit.disabled = empty;
+      submit.classList.toggle("is-disabled", empty);
+      const message = empty ? "名字不能是空的" : error;
+      errorLine.textContent = message;
+      field.classList.toggle("is-error", Boolean(message));
+      if (message) {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", "name-error");
+        if (empty) input.placeholder = "写一个名字";
+        if (!errorLine.isConnected) submit.before(errorLine);
+      } else {
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+        input.placeholder = "";
+        errorLine.remove();
+      }
+    };
+    input.addEventListener("input", () => {
+      error = "";
+      sync();
+    });
+    form.append(field);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       try {
@@ -503,49 +637,108 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
         render();
       }
     });
-    const actions = el("div", "modal-actions");
-    actions.append(button("就用这个名字", "btn btn-primary", () => form.requestSubmit()));
-    form.append(actions);
+    form.append(submit);
+    sync();
     box.append(form);
     window.setTimeout(() => input.focus(), 0);
-    return overlay(box);
+    const frag = document.createDocumentFragment();
+    frag.append(shade("soft"), box);
+    return frag as unknown as HTMLElement;
+  }
+
+  function placeOf(label: string): string {
+    for (const place of ["礁石滩", "码头", "灯塔", "卫生所", "邮局"]) if (label.includes(place)) return place;
+    return label.replace(/^走到/, "");
   }
 
   function mapPanel(view: Extract<View, { kind: "choice" }>): HTMLElement {
-    const panel = el("section", "panel map-panel");
+    const panel = el("section", "panel map-panel-new");
     panel.setAttribute("aria-label", "傍晚");
     const head = el("header", "panel-head");
     head.append(el("h2", "", "傍晚"));
-    panel.append(head, el("p", "fine", "只去一处。"));
-    const board = el("div", "map-board");
+    panel.append(head, el("p", "map-note", "只去一处。"));
+    const spots: Record<string, [string, string]> = {
+      礁石滩: ["22%", "70%"],
+      码头: ["50%", "36%"],
+      灯塔: ["80%", "26%"],
+      卫生所: ["72%", "74%"],
+      邮局: ["30%", "28%"],
+    };
+    const thumbs: Record<string, string> = {
+      礁石滩: "bg-reef-dusk",
+      码头: "bg-dock-entrance-dusk",
+      灯塔: "bg-lighthouse-dusk",
+      卫生所: "bg-clinic-steps-night",
+      邮局: "bg-post-closed-dusk",
+    };
+    const canvas = el("div", "map-canvas");
+    const list = el("div", "map-list");
+    const visited = player.state.vars;
     view.options.forEach((option, index) => {
-      const node = button(option.label.replace(/^走到/, "").replace(/边上|底下|上|前|门口/g, ""), "choice", () => pick(index));
-      const spot = mapSpot(option.label);
-      node.style.left = spot.left;
-      node.style.top = spot.top;
-      board.append(node);
+      const place = placeOf(option.label);
+      const [left, top] = spots[place] ?? ["40%", "46%"];
+      const thumbId = thumbs[place];
+      const thumbUrl = thumbId ? `url("${asset(`assets/backgrounds/${thumbId}/${thumbId}.webp`)}")` : "";
+      const been = visited[`去过:${place}`] === "是";
+      const pill = button("", `place${been ? " is-visited" : ""}`, () => pick(index));
+      pill.style.left = left;
+      pill.style.top = top;
+      pill.setAttribute("aria-label", been ? `${place}，去过` : place);
+      const thumb = el("span", "thumb");
+      thumb.style.backgroundImage = thumbUrl;
+      pill.append(thumb, document.createTextNode(place));
+      canvas.append(pill);
+      const pin = el("span", "pin");
+      pin.style.left = left;
+      pin.style.top = top;
+      pin.setAttribute("aria-hidden", "true");
+      pin.append(el("b", "", place));
+      canvas.append(pin);
+      const row = button("", `place${been ? " is-visited" : ""}`, () => pick(index));
+      row.setAttribute("aria-label", been ? `${place}，去过` : place);
+      const rowThumb = el("span", "thumb");
+      rowThumb.style.backgroundImage = thumbUrl;
+      row.append(rowThumb, el("b", "", place));
+      list.append(row);
     });
-    panel.append(board);
-    return panel;
+    panel.append(canvas, list);
+    const frag = document.createDocumentFragment();
+    frag.append(shade("soft"), panel);
+    return frag as unknown as HTMLElement;
   }
 
   function minigameModal(view: Extract<View, { kind: "minigame" }>): HTMLElement {
-    const box = modal("小游戏");
-    box.append(el("h3", "", "小游戏占位"));
-    for (const line of view.instructions) box.append(el("p", "", line));
-    if (view.notice) box.append(el("p", "form-error", view.notice));
-    const list = el("div", "menu-list");
-    for (const item of minigameActions(view)) list.append(button(item.label, "btn", item.run));
-    box.append(list);
-    return overlay(box);
+    const box = el("section", "paper center-card mini-card");
+    box.setAttribute("aria-label", view.id);
+    const art = el("div", "mini-art");
+    art.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.src = backgroundOf(view);
+    img.alt = "";
+    art.append(img, el("span", "mini-tag", `第 ${view.day} 天 · 小游戏占位`));
+    const body = el("div", "mini-body");
+    body.append(el("h2", "", view.id));
+    for (const line of view.instructions) body.append(el("p", "", line));
+    body.append(el("p", "mini-soon", "这一段先按普通的一杯算。"));
+    if (view.notice) body.append(el("p", "form-error", view.notice));
+    const actions = el("div", "mini-actions");
+    for (const item of minigameActions(view)) actions.append(button(item.label, item.primary ? "btn btn-primary" : "btn", item.run));
+    body.append(actions);
+    box.append(art, body);
+    const frag = document.createDocumentFragment();
+    frag.append(shade("soft"), box);
+    return frag as unknown as HTMLElement;
   }
 
-  function minigameActions(view: Extract<View, { kind: "minigame" }>): { label: string; run: () => void }[] {
-    const items = [{ label: "按普通表现继续", run: () => { auto = false; skipping = false; act(() => player.skipMinigame()); } }];
+  function minigameActions(view: Extract<View, { kind: "minigame" }>): { label: string; run: () => void; primary: boolean }[] {
+    // 主按钮是剧本里的正式选项，其余选项照剧本排在中间，最后是「按普通表现继续」。
+    const items: { label: string; run: () => void; primary: boolean }[] = [];
+    const normalIsSkip = view.options[view.normalIndex]?.label.startsWith("先") ?? false;
     view.options.forEach((option, index) => {
-      if (index === view.normalIndex) return;
-      items.push({ label: option.label, run: () => pick(index) });
+      if (normalIsSkip && index === view.normalIndex) return;
+      items.push({ label: option.label, run: () => pick(index), primary: items.length === 0 });
     });
+    items.push({ label: "按普通表现继续", run: () => { auto = false; skipping = false; act(() => player.skipMinigame()); }, primary: false });
     return items;
   }
 
@@ -563,6 +756,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     list.append(
       button("开始游戏", "btn btn-primary", () => {
         player = Player.start(script, createState(initial.vars), schedule.totalDays, cues);
+        chapterEndDone = null;
         resetTranscript();
         error = "";
         banner = "";
@@ -985,6 +1179,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
       return;
     }
     player = result.player;
+    chapterEndDone = null;
     banner = "";
     error = "";
     resetTranscript();

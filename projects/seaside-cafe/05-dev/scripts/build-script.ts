@@ -20,6 +20,10 @@ const files = fs
   .sort()
   .map((filename) => ({ filename, markdown: fs.readFileSync(path.join(scriptDir, filename), "utf8") }));
 
+function webpOf(file: string): string {
+  return file.replace(/\.png$/i, ".webp");
+}
+
 const cast = new Map(characters.map((person) => [person.name, person]));
 const story = parseStory(files, {
   onExpression(filename, line, speaker, expr) {
@@ -28,6 +32,9 @@ const story = parseStory(files, {
     const file = person?.id ? path.join(assetsRoot, "portraits", person.id, portrait) : "";
     if (!portrait || !fs.existsSync(file)) {
       throw new ScriptError(filename, line, `「${speaker}」没有立绘 ${portrait || expr}。台词若要以方括号开头，请改用全角［］。`);
+    }
+    if (!fs.existsSync(webpOf(file))) {
+      throw new ScriptError(filename, line, `「${speaker}」的立绘 ${portrait} 没有对应的 WebP。`);
     }
   },
 });
@@ -46,9 +53,11 @@ for (const day of story.days) {
     }
     const bg = path.join(assetsRoot, "backgrounds", look.background, `${look.background}.png`);
     if (!fs.existsSync(bg)) throw new Error(`背景文件不存在：${look.background}`);
+    if (!fs.existsSync(webpOf(bg))) throw new Error(`背景没有对应的 WebP：${look.background}`);
     if ("shift" in look && look.shift) {
       const shifted = path.join(assetsRoot, "backgrounds", look.shift.background, `${look.shift.background}.png`);
       if (!fs.existsSync(shifted)) throw new Error(`背景文件不存在：${look.shift.background}`);
+      if (!fs.existsSync(webpOf(shifted))) throw new Error(`背景没有对应的 WebP：${look.shift.background}`);
     }
     for (const line of linesOf(scene.blocks)) {
       if (line.type === "dialogue") speakers.add(line.speaker);
@@ -63,6 +72,7 @@ for (const person of characters) {
   if (!person.id) continue;
   const file = path.join(assetsRoot, "portraits", person.id, `${person.id}_normal.png`);
   if (!fs.existsSync(file)) throw new Error(`立绘不存在：${file}`);
+  if (!fs.existsSync(webpOf(file))) throw new Error(`立绘没有对应的 WebP：${webpOf(file)}`);
 }
 
 const manifest = {
