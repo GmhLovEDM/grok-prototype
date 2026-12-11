@@ -181,6 +181,12 @@ export class Player {
     }
     this.notice = null;
     applyEffects(this.state, option.effects);
+    if (choice.id === "傍晚") {
+      const place = option.effects.find((effect) => effect.op === "set" && effect.key === "地点");
+      const name = place && place.op === "set" ? place.value : option.label;
+      const base = ["礁石滩", "码头", "灯塔", "卫生所", "邮局"].find((item) => name.includes(item));
+      if (base) this.state.vars[`去过:${base}`] = "是";
+    }
     this.cursor().blockIndex += 1;
     this.cursor().lineIndex = 0;
     this.settle();
