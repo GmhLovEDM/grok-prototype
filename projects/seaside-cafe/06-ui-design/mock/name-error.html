@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汐湾咖啡馆 · 起名字（错误）</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="backgrounds.css">
+</head>
+<body class="page-name">
+  <div class="stage">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="shade shade-soft" aria-hidden="true"></div>
+    <section class="paper center-card name-card" aria-label="你的名字">
+      <h2>你的名字</h2>
+      <p class="lead">最多八个字。这一章还没有人这样叫你。</p>
+      <form onsubmit="return false">
+        <div class="name-field is-error">
+          <input type="text" maxlength="8" value="" placeholder="写一个名字" aria-label="你的名字" aria-invalid="true" aria-describedby="name-error">
+          <span class="count">0 / 8</span>
+        </div>
+        <p class="form-error" id="name-error">名字不能是空的</p>
+        <button class="btn btn-primary" type="submit" disabled>就用这个名字</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>
