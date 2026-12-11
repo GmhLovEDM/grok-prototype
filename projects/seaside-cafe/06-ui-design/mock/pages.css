@@ -1,0 +1,523 @@
+/* 待设计的几页：天数卡、章节结束、结局页、选性别、起名字、傍晚地图、小游戏占位。
+   配色和按钮跟现在的游戏走，用 05-dev/src/ui/tokens.css 和 05-dev/src/style.css 的值。
+   旧 mock/tokens.css 里的木头棕色不再用在这几页。 */
+
+:root {
+  --paper: #faf7ef;
+  --paper-2: #f1eee4;
+  --paper-soft: #f1eee4;
+  --paper-deep: #e4ebe3;
+  --ink: #293f39;
+  --ink-soft: #59665b;
+  --ink-faint: #6d756a;
+  --ink-muted: #6d756a;
+  --line: #d9ddd0;
+  --line-strong: #a7b4a4;
+  --sea: #2e5b51;
+  --sea-deep: #203f38;
+  --sea-dark: #203f38;
+  --sea-soft: #e4ebe3;
+  --accent: #a6654c;
+  --sand: #f1eee4;
+  /* 旧稿里标题、描边用的木头色，统一换成游戏里的深墨绿和深海绿 */
+  --wood: #2e5b51;
+  --wood-deep: #203f38;
+  --wood-dark: #293f39;
+  --scrim-soft: rgba(15, 35, 30, 0.28);
+  --shadow-paper: 0 10px 28px rgba(15, 35, 30, 0.10);
+  --shadow-float: 0 24px 80px rgba(15, 35, 30, 0.18);
+  --radius-lg: 8px;
+  --radius-md: 8px;
+}
+
+body { color: var(--ink); }
+
+/* 按钮照游戏里的 .btn / .btn-primary：平的，没有木纹渐变 */
+.btn {
+  min-height: 46px;
+  padding: 9px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  color: var(--sea-dark);
+  background: rgba(255, 255, 250, 0.6);
+  box-shadow: none;
+}
+.btn:hover,
+.btn.is-hover {
+  background: var(--sea-soft);
+  border-color: var(--sea);
+}
+.btn:active,
+.btn.is-pressed {
+  transform: translateY(1px);
+  background: var(--sea-soft);
+  box-shadow: none;
+}
+.btn-primary {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: var(--paper);
+  box-shadow: none;
+}
+.btn-primary:hover,
+.btn-primary.is-hover {
+  background: var(--sea-dark);
+  border-color: var(--sea-dark);
+  color: var(--paper);
+}
+.btn-primary:active,
+.btn-primary.is-pressed {
+  background: var(--sea-dark);
+  color: var(--paper);
+}
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* 纸面照游戏里的 .modal：玻璃纸色，8px 圆角 */
+.panel {
+  border-color: rgba(255, 255, 250, 0.88);
+  border-radius: 8px;
+  background: rgba(250, 247, 239, 0.94);
+  box-shadow: var(--shadow-float);
+}
+
+.shade { position: absolute; inset: 0; z-index: 1; }
+.shade-day { background: rgba(15, 35, 30, 0.34); }
+.shade-end { background: rgba(12, 28, 24, 0.58); }
+.shade-soft { background: var(--scrim-soft); }
+
+.paper {
+  background: rgba(250, 247, 239, 0.94);
+  border: 1px solid rgba(255, 255, 250, 0.88);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+}
+
+.center-card {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.kicker-line {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-fine);
+  letter-spacing: 0.28em;
+}
+
+/* ---------- 天数卡 ---------- */
+.day-card {
+  width: 520px;
+  padding: 44px 48px 40px;
+  text-align: center;
+}
+.day-card .chapter {
+  margin: 0;
+  color: var(--wood-dark);
+  font-size: 20px;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+}
+.day-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+.day-rule::before, .day-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+.day-rule i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sea);
+}
+.day-num {
+  margin: 8px 0 0;
+  color: var(--wood-dark);
+  font-size: 76px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+}
+.day-num small {
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  margin: 0 6px;
+}
+.day-total {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-ui);
+  letter-spacing: 0.12em;
+}
+.summer-track {
+  position: relative;
+  height: 6px;
+  margin: 28px 8px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--paper-deep);
+}
+.summer-track .done {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  border-radius: var(--radius-pill);
+  background: var(--sea);
+}
+.summer-track .now {
+  position: absolute;
+  top: 50%;
+  width: 14px; height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--sea-deep);
+}
+.summer-track .tick {
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 14px;
+  background: var(--line-strong);
+}
+.summer-labels {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 4px 28px;
+  color: var(--ink-faint);
+  font-size: var(--fs-fine);
+}
+.day-card .btn { min-width: 200px; min-height: 52px; font-size: 17px; }
+
+/* ---------- 结局页 ---------- */
+.end-page {
+  width: 760px;
+  padding: 40px 56px 36px;
+  text-align: center;
+}
+.end-page .chapter {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+  font-size: var(--fs-fine);
+  letter-spacing: 0.3em;
+}
+.end-title {
+  margin: 0;
+  color: var(--wood-dark);
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+}
+.end-kind {
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  color: var(--wood-deep);
+  font-size: var(--fs-fine);
+  letter-spacing: 0.14em;
+}
+.end-line {
+  margin: 22px 0 0;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.8;
+}
+.end-street {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px auto 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-ui);
+}
+.end-street::before {
+  content: "";
+  width: 3px;
+  height: 18px;
+  background: var(--sea);
+}
+.end-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.end-actions .btn { min-width: 168px; min-height: 50px; }
+.end-foot {
+  margin: 22px 0 0;
+  color: var(--ink-faint);
+  font-size: var(--fs-fine);
+}
+
+/* ---------- 选性别 ---------- */
+.gender-card { width: 680px; padding: 36px 40px 36px; text-align: center; }
+.gender-card h2, .name-card h2 {
+  margin: 0;
+  color: var(--wood-dark);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+.gender-card .lead, .name-card .lead {
+  margin: 10px 0 26px;
+  color: var(--ink-soft);
+  font-size: var(--fs-ui);
+}
+.gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.gender-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 16px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 250, 0.7);
+  box-shadow: var(--shadow-paper);
+  transition: border-color var(--duration-fast), background var(--duration-fast);
+}
+.gender-option:hover, .gender-option.is-hover { border-color: var(--sea-deep); background: var(--sea-soft); }
+.gender-mark {
+  display: grid;
+  place-items: center;
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--sand);
+  color: var(--wood-dark);
+  font-size: 40px;
+  font-weight: 500;
+}
+.gender-option b { font-size: 20px; font-weight: 500; letter-spacing: 0.12em; }
+.gender-option span.fine { color: var(--ink-soft); }
+
+/* ---------- 起名字 ---------- */
+.name-card { width: 560px; padding: 36px 44px 34px; text-align: center; }
+.name-field { position: relative; }
+.name-field input {
+  width: 100%;
+  height: 64px;
+  padding: 0 72px 0 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: #fffdf6;
+  color: var(--ink);
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  text-align: center;
+  outline: none;
+}
+.name-field input::placeholder { color: var(--ink-faint); letter-spacing: 0.08em; font-size: 20px; }
+.name-field input:focus { border-color: var(--sea-deep); box-shadow: 0 0 0 3px rgba(46, 91, 81, 0.18); }
+.name-field .count {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-faint);
+  font-size: var(--fs-fine);
+}
+.name-field.is-error input { border-color: #8b4537; }
+.form-error { margin: 10px 0 0; color: #8b4537; font-size: var(--fs-fine); }
+.name-card .btn { min-width: 220px; min-height: 52px; margin-top: 24px; font-size: 17px; }
+
+/* ---------- 傍晚地图 ---------- */
+.map-panel-new {
+  width: min(1180px, calc(100% - 2 * var(--safe-x) - 64px));
+  padding: 18px 22px 22px;
+}
+.map-panel-new .panel-head { margin-bottom: 4px; }
+.map-panel-new .map-note { margin: 0 0 14px; color: var(--ink-soft); font-size: var(--fs-fine); }
+.map-canvas {
+  position: relative;
+  aspect-ratio: 16 / 8.2;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #cdbda6 url("../../assets/backgrounds/bg-reef-dusk/bg-reef-dusk.png") center / cover;
+}
+.map-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(250, 247, 239, 0.30), rgba(250, 247, 239, 0.62));
+}
+.place {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 16px 6px 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: rgba(250, 247, 239, 0.96);
+  box-shadow: var(--shadow-paper);
+  color: var(--ink);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.place .thumb {
+  width: 64px; height: 44px;
+  border-radius: var(--radius-pill);
+  background-size: cover;
+  background-position: center;
+}
+.place:hover, .place.is-hover { border-color: var(--sea-deep); background: var(--sea-soft); }
+.place.is-visited::after {
+  content: "去过";
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--sea-soft);
+  color: var(--sea-deep);
+  font-size: 12px;
+}
+.pin {
+  position: absolute;
+  z-index: 1;
+  width: 12px; height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--wood-deep);
+  box-shadow: 0 0 0 4px rgba(250, 247, 239, 0.8);
+}
+
+/* ---------- 小游戏占位 ---------- */
+.mini-card { width: 620px; padding: 0 0 26px; overflow: hidden; }
+.mini-art {
+  position: relative;
+  height: 220px;
+  background: url("../../assets/backgrounds/bg-chaoxi-noon/bg-chaoxi-noon.png") center 60% / cover;
+  border-bottom: 3px solid var(--sea);
+}
+.mini-art::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15, 35, 30, 0.05), rgba(15, 35, 30, 0.35));
+}
+.mini-tag {
+  position: absolute;
+  z-index: 1;
+  left: 18px; top: 16px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 247, 239, 0.94);
+  color: var(--wood-dark);
+  font-size: var(--fs-fine);
+  letter-spacing: 0.1em;
+}
+.mini-body { padding: 22px 32px 0; text-align: center; }
+.mini-body h2 {
+  margin: 0 0 10px;
+  color: var(--wood-dark);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+.mini-body p { margin: 0 0 4px; color: var(--ink); font-size: 17px; line-height: 1.7; }
+.mini-soon {
+  margin: 14px auto 0 !important;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+  color: var(--ink-soft) !important;
+  font-size: var(--fs-fine) !important;
+}
+.mini-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.mini-actions .btn { min-height: 50px; font-size: 17px; }
+
+/* ---------- 手机竖屏 ---------- */
+@media (max-width: 700px) {
+  .day-card { width: calc(100% - 40px); padding: 32px 22px 28px; }
+  .day-card .chapter { font-size: 17px; }
+  .day-num { font-size: 60px; }
+  .day-num small { font-size: 24px; }
+  .day-card .btn { width: 100%; }
+
+  .end-page { width: calc(100% - 32px); padding: 30px 20px 26px; }
+  .end-title { font-size: 32px; }
+  .end-line { font-size: 18px; }
+  .end-actions { flex-direction: column-reverse; }
+  .end-actions .btn { width: 100%; min-height: 48px; }
+
+  .gender-card, .name-card { width: calc(100% - 32px); padding: 28px 18px 24px; }
+  .gender-card h2, .name-card h2 { font-size: 26px; }
+  .gender-grid { gap: 12px; }
+  .gender-option { padding: 20px 8px 18px; }
+  .gender-mark { width: 72px; height: 72px; font-size: 32px; }
+  .gender-option b { font-size: 18px; }
+
+  .name-field input { height: 56px; font-size: 22px; }
+  .name-card .btn { width: 100%; }
+
+  .map-panel-new {
+    left: 0; right: 0; top: 0; bottom: 0;
+    transform: none;
+    width: auto;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    padding: 16px 16px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .map-canvas {
+    aspect-ratio: auto;
+    height: 230px;
+    flex: none;
+  }
+  .map-canvas .place { display: none; }
+  .map-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; overflow: auto; }
+  .map-list .place {
+    position: static;
+    transform: none;
+    width: 100%;
+    min-height: 64px;
+    border-radius: var(--radius-md);
+    white-space: normal;
+  }
+  .map-list .place .thumb { width: 76px; height: 50px; border-radius: var(--radius-sm); }
+  .map-list .place b { font-weight: 400; flex: 1; }
+
+  .mini-card { width: calc(100% - 32px); }
+  .mini-art { height: 170px; }
+  .mini-body { padding: 18px 18px 0; }
+  .mini-body h2 { font-size: 24px; }
+}
+@media (min-width: 701px) {
+  .map-list { display: none; }
+  .map-canvas .pin { display: none; }
+}
+
+/* 手机地图上的小圆点带地名，和下面的列表一一对应 */
+.pin b {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 247, 239, 0.94);
+  color: var(--wood-dark);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
