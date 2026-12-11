@@ -234,8 +234,9 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
 
   function snapshot(): SaveData {
     const view = player.view();
-    const day = "day" in view ? view.day : script.days[script.days.length - 1]?.day ?? 1;
-    const chapter = "chapter" in view ? view.chapter : "";
+    const onChapterEnd = chapterEndOf(view);
+    const day = onChapterEnd ? onChapterEnd.day : "day" in view ? view.day : script.days[script.days.length - 1]?.day ?? 1;
+    const chapter = onChapterEnd ? onChapterEnd.title.replace("结束", "") : "chapter" in view ? view.chapter : "";
     const place = placeName(view);
     return {
       v: 1,
@@ -1181,6 +1182,12 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     }
     player = result.player;
     chapterEndDone = typeof data.chapterEndDone === "number" ? data.chapterEndDone : null;
+    // 旧存档没有 chapterEndDone。当时的游戏在第 15、41 天的天数卡前不会停章节结束页，
+    // 所以停在这两张天数卡上的旧存档直接显示天数卡，不再补出章节结束页。
+    if (!("chapterEndDone" in data)) {
+      const loaded = player.view();
+      if (loaded.kind === "day" && loaded.day in chapterEnds) chapterEndDone = loaded.day;
+    }
     banner = "";
     error = "";
     resetTranscript();
