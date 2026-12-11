@@ -549,11 +549,11 @@
 
 ## 外婆
 
-文件名：`wai-po`。目录：`projects/seaside-cafe/assets/portraits/wai-po/` 未生成。
+文件名：`wai-po`。目录：`projects/seaside-cafe/assets/portraits/wai-po/` 已生成。
 
 身份：「潮汐」原店主。第 1 天之前已经去世。不可攻略。
 
-年龄感、体型：这一张画年轻时。岁数、身高文档没写。约三十年前在这栋房子里开店。宋知远的人设另写她七十多岁上过浅水课，那场没有单独画面，不画晚年。
+年龄感、体型：这一张画年轻时。岁数、身高文档没写。约三十年前在这栋房子里开店。开店时她约四十出头，是按时间线推出来的推测，文档没有写。宋知远的人设另写她七十多岁上过浅水课，那场没有单独画面，不画晚年。
 
 发型发色、瞳色：文档没写。待定，建议：黑发在脑后挽低，有海风吹松的碎发。瞳色待定，建议：深棕。
 
@@ -565,11 +565,11 @@
 
 服装一套。表情一种，看着镜头，平静。
 
-- `projects/seaside-cafe/assets/portraits/wai-po/wai-po_normal.png` 未生成
+- `projects/seaside-cafe/assets/portraits/wai-po/wai-po_normal.png` 已生成
 
 ## 陆汀
 
-文件名：`lu-ting`。目录：`projects/seaside-cafe/assets/portraits/lu-ting/` 未生成。
+文件名：`lu-ting`。目录：`projects/seaside-cafe/assets/portraits/lu-ting/` 已生成。
 
 身份：陆屿的妹妹。刚考完，人还在家里。不可攻略。选到陆屿才看见。
 
@@ -577,7 +577,7 @@
 
 发型发色、瞳色：文档没写。待定，建议：黑发，低马尾，和哥哥一样晒过。瞳色待定，建议：深黑。
 
-性格气质：文档没有原句。这场是她把录取通知书亲自带到店里。气质待定，建议：紧张，但压着笑。
+性格气质：文档没有原句。这场是她把录取通知书亲自带到店里。台词一句：「哥，你看。」（第 27 天）气质待定，建议：紧张，但压着笑。
 
 外观依据：`supporting-cast.md` 只写了身份和这场。服装待定，建议：学生夏装，没有邮差或渔装。
 
@@ -587,12 +587,12 @@
 
 表情两种。平常是把通知书递过来。笑是通知书已经拿到。
 
-- `projects/seaside-cafe/assets/portraits/lu-ting/lu-ting_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lu-ting/lu-ting_smile.png` 未生成
+- `projects/seaside-cafe/assets/portraits/lu-ting/lu-ting_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lu-ting/lu-ting_smile.png` 已生成
 
 ## 郑恪
 
-文件名：`zheng-ke`。目录：`projects/seaside-cafe/assets/portraits/zheng-ke/` 未生成。
+文件名：`zheng-ke`。目录：`projects/seaside-cafe/assets/portraits/zheng-ke/` 已生成。
 
 身份：周总的助理。姓郑，单名恪。不是周家的人。不可攻略。
 
@@ -600,7 +600,7 @@
 
 发型发色、瞳色：文档没写。待定，建议：黑色短发，梳得很齐。瞳色待定，建议：深棕。
 
-性格气质：文档没有他的台词。第 26 天和老唐低声说话。气质待定，建议：客气，声音低，不抢话。
+性格气质：第 26 天和老唐低声说话。台词一句：「这边说。」气质待定，建议：客气，声音低，不抢话。
 
 外观依据：`supporting-cast.md`。衣服没写。待定，建议：浅色衬衫，深色长裤。不要画成第二套西装。
 
@@ -610,12 +610,12 @@
 
 表情两种。平常是低声说话。沉是话不能让旁边听见。
 
-- `projects/seaside-cafe/assets/portraits/zheng-ke/zheng-ke_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/zheng-ke/zheng-ke_serious.png` 未生成
+- `projects/seaside-cafe/assets/portraits/zheng-ke/zheng-ke_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/zheng-ke/zheng-ke_serious.png` 已生成
 
 ## 陆母
 
-文件名：`lu-mu`。目录：`projects/seaside-cafe/assets/portraits/lu-mu/` 未生成。
+文件名：`lu-mu`。目录：`projects/seaside-cafe/assets/portraits/lu-mu/` 已生成。
 
 身份：陆屿的母亲。文档没有她的名字，文件夹用这个称呼。不可攻略。
 
@@ -623,7 +623,7 @@
 
 发型发色、瞳色：文档没写。待定，建议：黑发里有白，拢在耳后。瞳色待定，建议：深黑。
 
-性格气质：话少。不对着窗口讲。只说已经写好的两句。
+性格气质：话少。不对着窗口讲。台词四句：第 38 天「听完了。」，第 41 天「今天不见。」，第 46 天两句。
 
 外观依据：`supporting-cast.md`。衣服没写。待定，建议：深色家常衫。第 38 天坐在礼堂最后一排。第 41 天关上房门。第 46 天第一次走进「潮汐」。
 
@@ -633,9 +633,9 @@
 
 表情三种。平常是坐在最后一排，不看人。沉是第 41 天关门。难过是第 46 天把那两句说完，没有大哭。
 
-- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_normal.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_serious.png` 未生成
-- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_sad.png` 未生成
+- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_normal.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_serious.png` 已生成
+- `projects/seaside-cafe/assets/portraits/lu-mu/lu-mu_sad.png` 已生成
 
 ## 汇总
 
