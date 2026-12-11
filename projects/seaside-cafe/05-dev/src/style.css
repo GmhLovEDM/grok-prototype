@@ -819,7 +819,7 @@ select.lang {
   background: rgba(241, 238, 228, 0.5);
 }
 .slot:disabled {
-  color: var(--ink-muted);
+  color: var(--ink-soft);
 }
 .slot-auto {
   grid-template-columns: 150px minmax(0, 1fr);
@@ -1190,7 +1190,7 @@ input[type="text"] {
   .title-foot {
     left: 32px;
     bottom: max(28px, env(safe-area-inset-bottom));
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.12em;
   }
   .title-stamp {
