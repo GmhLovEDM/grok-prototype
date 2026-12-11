@@ -27,7 +27,7 @@ Polished semi-realistic hand-drawn 1920×1080 background. First opening of dusty
 ## bg-chaoxi-day
 
 - 路径：`projects/seaside-cafe/assets/backgrounds/bg-chaoxi-day/bg-chaoxi-day.png`
-- 用于：第 2、3、4、6、7、8、12 天的店内白天。不含第 11 天。第 4 天汽水、美式、手冲是同一张。
+- 用于：第 2、3、4、6、7、8、12 天的店内白天。不含第 11 天。第 4 天汽水、淡咖、手冲是同一张。
 - 时间：夏天白天。
 - 构图：一层营业视角。窄楼梯和挑空仍在，空窗台仍在楼上。
 - 物件：灰少了。杯子可以正放。水管修过，不滴。配方本如果出现，是合上的。不要菜单。
