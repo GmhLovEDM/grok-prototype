@@ -8,7 +8,8 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const assetsRoot = path.resolve(root, "../assets");
 
 function isImage(name: string): boolean {
-  return /\.(png|jpg|jpeg|webp)$/i.test(name);
+  // 游戏只加载压缩后的 WebP；PNG 原图留在仓库里，不打进包。
+  return /\.webp$/i.test(name);
 }
 
 function copyAssets(outDir: string) {
@@ -18,7 +19,7 @@ function copyAssets(outDir: string) {
       const source = path.join(from, entry.name);
       const target = path.join(to, entry.name);
       if (entry.isDirectory()) walk(source, target);
-      else if (isImage(entry.name)) {
+      else if (entry.name.endsWith(".webp")) {
         fs.mkdirSync(path.dirname(target), { recursive: true });
         fs.copyFileSync(source, target);
       }

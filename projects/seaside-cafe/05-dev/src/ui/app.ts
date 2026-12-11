@@ -108,7 +108,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     const person = cast.get(view.portrait);
     if (!person?.id) return null;
     const tag = view.expr || "normal";
-    return { src: asset(`assets/portraits/${person.id}/${person.id}_${tag}.png`), cat: person.id === "na-tie" };
+    return { src: asset(`assets/portraits/${person.id}/${person.id}_${tag}.webp`), cat: person.id === "na-tie" };
   }
 
   function placeText(place: string | null | undefined): string {
@@ -147,12 +147,12 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
 
   function backgroundOf(view: View): string {
     const id = lookId(view);
-    return asset(`assets/backgrounds/${id}/${id}.png`);
+    return asset(`assets/backgrounds/${id}/${id}.webp`);
   }
 
   function shellBackground(): string {
-    if (mode === "title" || mode === "version") return asset("assets/backgrounds/bg-old-street-day/bg-old-street-day.png");
-    if (mode === "settings" || mode === "saves") return asset("assets/backgrounds/bg-chaoxi-day/bg-chaoxi-day.png");
+    if (mode === "title" || mode === "version") return asset("assets/backgrounds/bg-old-street-day/bg-old-street-day.webp");
+    if (mode === "settings" || mode === "saves") return asset("assets/backgrounds/bg-chaoxi-day/bg-chaoxi-day.webp");
     return "";
   }
 
@@ -182,7 +182,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     }
     // Only warm nearby scenes, rather than decode the entire art collection.
     for (const id of [...new Set(ids)].slice(0, 2)) {
-      void backgrounds.load(asset(`assets/backgrounds/${id}/${id}.png`)).catch(() => undefined);
+      void backgrounds.load(asset(`assets/backgrounds/${id}/${id}.webp`)).catch(() => undefined);
     }
   }
 
@@ -740,7 +740,7 @@ export function mount(root: ParentNode, storage: SaveStorage = browserStorage())
     const thumb = el("span", empty ? "thumb thumb-empty" : "thumb");
     if (data?.summary.background) {
       const id = data.summary.background;
-      thumb.style.backgroundImage = `url("${asset(`assets/backgrounds/${id}/${id}.png`)}")`;
+      thumb.style.backgroundImage = `url("${asset(`assets/backgrounds/${id}/${id}.webp`)}")`;
     }
     const copy = el("span", "slot-copy");
     const title = el("b");

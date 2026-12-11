@@ -412,7 +412,7 @@
     "place": "潮汐"
   },
   "16:研究站":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "16:选事":   {
@@ -464,7 +464,7 @@
     "place": "老街"
   },
   "19:珊瑚":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "19:病历":   {
@@ -604,11 +604,11 @@
     "place": "潮汐"
   },
   "27:速写":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "27:阁楼男":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "27:日出":   {
@@ -632,11 +632,11 @@
     "place": "邮局"
   },
   "28:开船":   {
-    "background": "bg-dock-entrance-dusk",
+    "background": "bg-outer-boat-day",
     "place": "码头"
   },
   "28:外岛":   {
-    "background": "bg-dock-no-boat-dusk",
+    "background": "bg-outer-boat-dusk",
     "place": "外岛"
   },
   "28:撤并":   {
@@ -660,11 +660,11 @@
     "place": "灯塔"
   },
   "29:还巾":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "29:民宿":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "29:大浪":   {
@@ -684,11 +684,11 @@
     "place": "潮汐"
   },
   "30:浮潜":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "30:催稿":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "31:白天":   {
@@ -716,7 +716,7 @@
     "place": "礁石滩"
   },
   "31:阁楼坐":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "32:锁定陆屿":   {
@@ -748,11 +748,11 @@
     "place": "邮局"
   },
   "32:锁定程鹭":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "32:锁定沈若":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "32:锁定苏念":   {
@@ -804,7 +804,7 @@
     "place": "潮汐"
   },
   "34:数据板":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "34:生日":   {
@@ -812,7 +812,7 @@
     "place": "潮汐"
   },
   "34:旧照片":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "35:筹备":   {
@@ -844,7 +844,7 @@
     "place": "礁石滩"
   },
   "36:夜潜":   {
-    "background": "bg-reef-night",
+    "background": "bg-night-dive",
     "place": "研究站"
   },
   "36:街坊会":   {
@@ -864,11 +864,11 @@
     "place": "礁石滩"
   },
   "37:档案室":   {
-    "background": "bg-post-interior-day",
+    "background": "bg-archive-rain-night",
     "place": "档案室"
   },
   "38:礼堂":   {
-    "background": "bg-plaza-day",
+    "background": "bg-hall-day",
     "place": "礼堂"
   },
   "39:白天":   {
@@ -880,11 +880,11 @@
     "place": "潮汐"
   },
   "40:仓库":   {
-    "background": "bg-post-interior-day",
+    "background": "bg-warehouse-late",
     "place": "仓库"
   },
   "41:陆家":   {
-    "background": "bg-chaoxi-door-night",
+    "background": "bg-lu-door-day",
     "place": "陆家"
   },
   "42:唐记":   {
@@ -908,7 +908,7 @@
     "place": "潮汐"
   },
   "43:阁楼":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "44:塔内":   {
@@ -980,7 +980,7 @@
     "place": "潮汐"
   },
   "51:研究站去留":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "51:面对":   {
@@ -1024,7 +1024,7 @@
     "place": "潮汐"
   },
   "54:画什么":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "54:建议":   {
@@ -1080,7 +1080,7 @@
     "place": "潮汐"
   },
   "60:好程鹭":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "60:好沈若":   {
@@ -1100,7 +1100,7 @@
     "place": "卫生所"
   },
   "60:好宋知远":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "60:普通夏栀":   {
@@ -1120,7 +1120,7 @@
     "place": "潮汐"
   },
   "60:普通程鹭":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "60:普通沈若":   {
@@ -1132,7 +1132,7 @@
     "place": "码头"
   },
   "60:普通江叙白":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "60:普通许之言":   {
@@ -1140,7 +1140,7 @@
     "place": "卫生所"
   },
   "60:普通宋知远":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "60:不足夏栀":   {
@@ -1160,7 +1160,7 @@
     "place": "潮汐"
   },
   "60:不足程鹭":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "60:不足沈若":   {
@@ -1172,7 +1172,7 @@
     "place": "码头"
   },
   "60:不足江叙白":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "60:不足许之言":   {
@@ -1180,7 +1180,7 @@
     "place": "卫生所"
   },
   "60:不足宋知远":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "60:通用":   {
@@ -1220,7 +1220,7 @@
     "place": "潮汐"
   },
   "60:留程鹭":   {
-    "background": "bg-reef-dusk",
+    "background": "bg-lab-day",
     "place": "研究站"
   },
   "60:离程鹭":   {
@@ -1244,7 +1244,7 @@
     "place": "码头"
   },
   "60:留江叙白":   {
-    "background": "bg-chaoxi-night",
+    "background": "bg-attic-day",
     "place": "阁楼"
   },
   "60:离江叙白":   {
@@ -1260,11 +1260,11 @@
     "place": "卫生所"
   },
   "60:留宋知远":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "60:离宋知远":   {
-    "background": "bg-old-street-day",
+    "background": "bg-inn-corridor-day",
     "place": "浪花里"
   },
   "60:留通用":   {
