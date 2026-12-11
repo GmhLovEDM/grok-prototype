@@ -253,7 +253,7 @@ const femaleJiang: Picker = (view) => {
   if (view.id === "回复") return 0;
   if (view.id === "猜谜") return option(view, "干叶");
   if (view.id === "画布") return option(view, "现在想画");
-  return prefer(view, ["上楼看看画", "再上一次阁楼", "上阁楼看他画画", "再去阁楼坐坐", "上阁楼看画", ...positive]) ?? stay(view);
+  return prefer(view, ["上楼看看画", "再上一次阁楼", "上阁楼看他画画", "再去阁楼坐坐", "去阁楼坐坐", "上阁楼看画", ...positive]) ?? stay(view);
 };
 
 const maleTang: Picker = (view) => {
@@ -298,7 +298,7 @@ const maleShen: Picker = (view) => {
   if (view.id === "回复") return option(view, "回她");
   if (view.id === "苏念饮品") return option(view, "水");
   if (view.id === "辞职") return option(view, "辞职");
-  return prefer(view, ["送她去卫生所", "去码头看日出", "去听那个期限", ...positive]) ?? stay(view);
+  return prefer(view, ["送她去卫生所", "去码头看日出", "去听那个期限", "去听沈若的期限", ...positive]) ?? stay(view);
 };
 
 const maleSu: Picker = (view) => {
@@ -309,7 +309,7 @@ const maleSu: Picker = (view) => {
   if (view.id === "邀谁") return option(view, "陆屿");
   if (view.id === "苏念饮品") return option(view, "可可");
   if (view.id === "曲目") return option(view, "现在的歌");
-  return prefer(view, ["留在店里听她", "去浪花里", "去礁石滩听琴", ...positive]) ?? stay(view);
+  return prefer(view, ["留在店里听她", "留在店里听苏念哼歌", "去浪花里", "去礁石滩听琴", ...positive]) ?? stay(view);
 };
 
 const femaleGeneric: Picker = (view) => {
